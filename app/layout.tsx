@@ -2,11 +2,12 @@ import "@/lib/orpc/server"; // for-prerendering
 
 import type { Metadata } from "next";
 import { DM_Mono, Manrope } from "next/font/google";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { Toaster } from "@/components/ui/sonner";
 import { QueryProviders } from "@/lib/query/providers";
 
-import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const fontSans = Manrope({
@@ -45,8 +46,10 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <QueryProviders>
-            {children}
-            <Toaster />
+            <NuqsAdapter>
+              {children}
+              <Toaster />
+            </NuqsAdapter>
           </QueryProviders>
         </ThemeProvider>
       </body>

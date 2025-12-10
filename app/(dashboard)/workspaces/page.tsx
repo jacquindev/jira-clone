@@ -1,14 +1,18 @@
-import { UserButton } from "@/modules/auth/ui/components/user-button";
 import { protect } from "@/modules/auth/utils";
+import { getWorkspaces } from "@/modules/workspaces/queries";
+import { redirect } from "next/navigation";
 
 const Page = async () => {
   await protect();
 
-  return (
-    <div>
-      <UserButton />
-    </div>
-  );
+  const workspaces = await getWorkspaces();
+  const workspaceId = workspaces?.rows?.[0]?.$id;
+
+  if (!workspaceId) {
+    redirect("/workspaces/create");
+  }
+
+  redirect(`/workspaces/${workspaceId}`);
 };
 
 export default Page;
