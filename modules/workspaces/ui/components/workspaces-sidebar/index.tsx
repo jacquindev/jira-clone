@@ -13,6 +13,8 @@ import {
   SidebarSeparator,
 } from "@/components/ui/sidebar";
 
+import { ProjectsSidebar } from "@/modules/projects/ui/components/projects-sidebar";
+
 import { Navigation } from "./navigation";
 import { WorkspaceSwitcher } from "./workspace-switcher";
 
@@ -36,6 +38,7 @@ export const WorkspacesSidebar = () => {
       <SidebarContent>
         <WorkspaceSwitcher />
         <Navigation />
+        <ProjectsSidebar />
       </SidebarContent>
     </Sidebar>
   );

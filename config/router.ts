@@ -5,6 +5,13 @@ import {
   registerUser,
 } from "@/modules/auth/server/router";
 import {
+  createProject,
+  getProject,
+  listProjects,
+  removeProject,
+  updateProject,
+} from "@/modules/projects/server/router";
+import {
   createWorkspace,
   getWorkspace,
   joinWorkspace,
@@ -30,5 +37,13 @@ export const router = {
     reset: resetInviteCode,
     remove: removeWorkspace,
     join: joinWorkspace,
+  },
+
+  projects: {
+    list: listProjects,
+    create: createProject,
+    get: getProject,
+    update: updateProject,
+    remove: removeProject,
   },
 };
