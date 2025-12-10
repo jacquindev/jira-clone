@@ -7,6 +7,7 @@ import {
 import {
   createWorkspace,
   getWorkspace,
+  joinWorkspace,
   listWorkspaces,
   removeWorkspace,
   resetInviteCode,
@@ -28,5 +29,6 @@ export const router = {
     get: getWorkspace,
     reset: resetInviteCode,
     remove: removeWorkspace,
+    join: joinWorkspace,
   },
 };
