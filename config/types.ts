@@ -17,3 +17,9 @@ export type Member = Models.DefaultRow & {
   userId: string;
   role: MemberRole;
 };
+
+export type Project = Models.DefaultRow & {
+  workspaceId: string;
+  imageUrl?: string;
+  name: string;
+};
