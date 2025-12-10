@@ -38,3 +38,22 @@ export async function getWorkspaces() {
     return { rows: [], total: 0 };
   }
 }
+
+export async function getWorkspaceName(workspaceId: string) {
+  try {
+    const { tablesDB } = await createSessionClient();
+
+    const workspace = await tablesDB.getRow<Workspace>({
+      databaseId: DATABASE_ID,
+      tableId: WORKSPACES,
+      rowId: workspaceId,
+    });
+
+    return {
+      name: workspace.name,
+      imageUrl: workspace.imageUrl,
+    };
+  } catch {
+    return { name: null, imageUrl: null };
+  }
+}

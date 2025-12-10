@@ -7,7 +7,7 @@ import {
   MEMBERS,
   WORKSPACES,
 } from "@/config/constants";
-import { MemberRole, type Workspace } from "@/config/types";
+import { Member, MemberRole, type Workspace } from "@/config/types";
 import { base } from "@/lib/middlewares/base";
 import { heavyWriteSecurityMiddleware } from "@/lib/middlewares/security/heavy-write";
 import { readSecurityMiddleware } from "@/lib/middlewares/security/read";
@@ -292,4 +292,74 @@ export const removeWorkspace = base
       tableId: WORKSPACES,
       rowId: input.workspaceId,
     });
+  });
+
+export const joinWorkspace = base
+  .use(sessionMiddleware)
+  .use(standardSecurityMiddleware)
+  .use(writeSecurityMiddleware)
+  .route({
+    method: "POST",
+    path: "/workspace/:workspaceId/join",
+    summary: "Join a workspace",
+    tags: ["workspaces"],
+  })
+  .input(
+    z.object({
+      workspaceId: z.string(),
+      inviteCode: z.string(),
+    })
+  )
+  .output(
+    z.object({
+      workspace: z.custom<Workspace>(),
+      member: z.custom<Member>(),
+    })
+  )
+  .handler(async ({ input, context, errors }) => {
+    const member = await getMember({
+      tablesDB: context.tablesDB,
+      userId: context.user.$id,
+      workspaceId: input.workspaceId,
+    });
+
+    if (member) {
+      throw errors.FORBIDDEN({
+        message: "You are already a member of this workspace.",
+      });
+    }
+
+    const workspace = await context.tablesDB.getRow<Workspace>({
+      databaseId: DATABASE_ID,
+      tableId: WORKSPACES,
+      rowId: input.workspaceId,
+    });
+
+    if (!workspace) {
+      throw errors.NOT_FOUND({ message: "Workspace not found" });
+    }
+
+    if (workspace.inviteCode !== input.inviteCode) {
+      throw errors.FORBIDDEN({ message: "Invalid invite code." });
+    }
+
+    const createMember = await context.tablesDB.createRow<Member>({
+      databaseId: DATABASE_ID,
+      tableId: MEMBERS,
+      rowId: ID.unique(),
+      data: {
+        workspaceId: input.workspaceId,
+        userId: context.user.$id,
+        member: MemberRole.MEMBER,
+      },
+    });
+
+    if (!createMember) {
+      throw errors.INTERNAL_SERVER_ERROR();
+    }
+
+    return {
+      workspace,
+      member: createMember,
+    };
   });
