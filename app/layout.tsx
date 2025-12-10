@@ -6,6 +6,7 @@ import { DM_Mono, Manrope } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { QueryProviders } from "@/lib/query/providers";
 
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const fontSans = Manrope({
@@ -43,7 +44,10 @@ export default function RootLayout({
           enableColorScheme
           disableTransitionOnChange
         >
-          <QueryProviders>{children}</QueryProviders>
+          <QueryProviders>
+            {children}
+            <Toaster />
+          </QueryProviders>
         </ThemeProvider>
       </body>
     </html>
