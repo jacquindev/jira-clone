@@ -4,6 +4,14 @@ import {
   logoutUser,
   registerUser,
 } from "@/modules/auth/server/router";
+import {
+  createWorkspace,
+  getWorkspace,
+  listWorkspaces,
+  removeWorkspace,
+  resetInviteCode,
+  updateWorkspace,
+} from "@/modules/workspaces/server/router";
 
 export const router = {
   auth: {
@@ -11,5 +19,14 @@ export const router = {
     login: loginUser,
     logout: logoutUser,
     get: getUser,
+  },
+
+  workspaces: {
+    list: listWorkspaces,
+    create: createWorkspace,
+    update: updateWorkspace,
+    get: getWorkspace,
+    reset: resetInviteCode,
+    remove: removeWorkspace,
   },
 };
