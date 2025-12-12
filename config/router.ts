@@ -4,16 +4,27 @@ import {
   logoutUser,
   registerUser,
 } from "@/modules/auth/server/router";
+import { listMembers } from "@/modules/members/server/router";
 import {
   createProject,
   getProject,
+  getProjectAnalytics,
   listProjects,
   removeProject,
   updateProject,
 } from "@/modules/projects/server/router";
 import {
+  bulkUpdateTasks,
+  createTask,
+  getTask,
+  listTasks,
+  removeTask,
+  updateTask,
+} from "@/modules/tasks/server/router";
+import {
   createWorkspace,
   getWorkspace,
+  getWorkspaceAnalytics,
   joinWorkspace,
   listWorkspaces,
   removeWorkspace,
@@ -37,6 +48,11 @@ export const router = {
     reset: resetInviteCode,
     remove: removeWorkspace,
     join: joinWorkspace,
+    analytics: getWorkspaceAnalytics,
+  },
+
+  members: {
+    list: listMembers,
   },
 
   projects: {
@@ -45,5 +61,15 @@ export const router = {
     get: getProject,
     update: updateProject,
     remove: removeProject,
+    analytics: getProjectAnalytics,
+  },
+
+  tasks: {
+    list: listTasks,
+    create: createTask,
+    remove: removeTask,
+    get: getTask,
+    update: updateTask,
+    bulkUpdate: bulkUpdateTasks,
   },
 };

@@ -1,7 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { FieldValues, UseFormReturn } from "react-hook-form";
+
+import { signUpWithGitHub, signUpWithGoogle } from "@/lib/oauth";
+import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -20,9 +25,6 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { cn } from "@/lib/utils";
-import Image from "next/image";
-import Link from "next/link";
 
 interface AuthFormProps {
   type: "sign-in" | "sign-up";
@@ -45,6 +47,14 @@ export const AuthForm = ({
   isLoading,
 }: AuthFormProps) => {
   const isSignIn = type === "sign-in";
+
+  const handleSignInWithGithub = async () => {
+    await signUpWithGitHub();
+  };
+
+  const handleSignInWithGoogle = async () => {
+    await signUpWithGoogle();
+  };
 
   return (
     <div className="flex flex-col gap-6 w-full items-center max-w-7xl mx-auto">
@@ -71,6 +81,7 @@ export const AuthForm = ({
                       type="button"
                       variant="outline"
                       disabled={isLoading}
+                      onClick={handleSignInWithGithub}
                     >
                       <Image
                         src="/github.svg"
@@ -86,6 +97,7 @@ export const AuthForm = ({
                       type="button"
                       variant="outline"
                       disabled={isLoading}
+                      onClick={handleSignInWithGoogle}
                     >
                       <Image
                         src="/google.svg"

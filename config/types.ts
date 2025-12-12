@@ -5,6 +5,14 @@ export enum MemberRole {
   MEMBER = "MEMBER",
 }
 
+export enum TaskStatus {
+  BACKLOG = "BACKLOG",
+  TODO = "TODO",
+  IN_PROGRESS = "IN_PROGRESS",
+  IN_REVIEW = "IN_REVIEW",
+  DONE = "DONE",
+}
+
 export type Workspace = Models.DefaultRow & {
   name: string;
   inviteCode: string;
@@ -23,3 +31,16 @@ export type Project = Models.DefaultRow & {
   imageUrl?: string;
   name: string;
 };
+
+export type Task = Models.DefaultRow & {
+  workspaceId: string;
+  name: string;
+  projectId: string;
+  assigneeId: string;
+  position: number;
+  description?: string;
+  status: TaskStatus;
+  dueDate: Date;
+};
+
+export type DateNavigationAction = "PREV" | "NEXT" | "TODAY";

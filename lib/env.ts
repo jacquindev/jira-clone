@@ -11,6 +11,7 @@ export const env = createEnv({
     NEXT_PUBLIC_APPWRITE_WORKSPACES_TABLE: z.string().min(1),
     NEXT_PUBLIC_APPWRITE_MEMBERS_TABLE: z.string().min(1),
     NEXT_PUBLIC_APPWRITE_PROJECTS_TABLE: z.string().min(1),
+    NEXT_PUBLIC_APPWRITE_TASKS_TABLE: z.string().min(1),
   },
   runtimeEnv: {
     NEXT_PUBLIC_APPWRITE_ENDPOINT: process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT,
@@ -24,5 +25,7 @@ export const env = createEnv({
       process.env.NEXT_PUBLIC_APPWRITE_MEMBERS_TABLE,
     NEXT_PUBLIC_APPWRITE_PROJECTS_TABLE:
       process.env.NEXT_PUBLIC_APPWRITE_PROJECTS_TABLE,
+    NEXT_PUBLIC_APPWRITE_TASKS_TABLE:
+      process.env.NEXT_PUBLIC_APPWRITE_TASKS_TABLE,
   },
 });

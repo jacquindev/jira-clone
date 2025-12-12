@@ -1,9 +1,16 @@
 import { protect } from "@/modules/auth/utils";
+import { WorkspaceView } from "@/modules/workspaces/ui/views/workspace-view";
 
-const Page = async () => {
+type Props = {
+  params: Promise<{ workspaceId: string }>;
+};
+
+const Page = async ({ params }: Props) => {
   await protect();
 
-  return <div>Workspace ID Page</div>;
+  const { workspaceId } = await params;
+
+  return <WorkspaceView workspaceId={workspaceId} />;
 };
 
 export default Page;
