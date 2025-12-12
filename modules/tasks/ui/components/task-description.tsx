@@ -50,7 +50,7 @@ export const TaskDescription = ({ task }: TaskDescriptionProps) => {
         if (isDefinedError(error)) {
           toast.error(error.message);
         } else {
-          toast.error("Failed to updated task. Please try again.");
+          toast.error("Failed to update task. Please try again.");
         }
       },
     })

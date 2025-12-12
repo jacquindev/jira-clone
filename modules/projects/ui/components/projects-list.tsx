@@ -49,7 +49,7 @@ export const ProjectsList = ({ data, total }: ProjectsListProps) => {
         <Separator />
       </div>
 
-      <CardContent className="flex flex-col gap-6 pt-4">
+      <CardContent className="flex flex-col gap-6">
         <ul className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {data.slice(0, 4).map((project) => (
             <li key={project.$id}>
@@ -78,11 +78,10 @@ export const ProjectsList = ({ data, total }: ProjectsListProps) => {
               </Link>
             </li>
           ))}
-
-          <li className="text-sm text-muted-foreground text-center py-4 hidden first-of-type:block">
-            No projects found
-          </li>
         </ul>
+        <p className="text-sm text-muted-foreground text-center hidden first-of-type:block mx-auto w-full">
+          No projects found
+        </p>
       </CardContent>
     </Card>
   );

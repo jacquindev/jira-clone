@@ -49,7 +49,7 @@ export const TaskList = ({ data, total }: TaskListProps) => {
         <Separator />
       </div>
 
-      <CardContent className="flex flex-col gap-6 pt-4">
+      <CardContent className="flex flex-col gap-6">
         <ul className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {data.slice(0, 2).map((task) => (
             <li key={task.$id}>
@@ -83,19 +83,23 @@ export const TaskList = ({ data, total }: TaskListProps) => {
               </Link>
             </li>
           ))}
-
-          <li className="text-sm text-muted-foreground text-center py-4 hidden first-of-type:block">
-            No tasks found
-          </li>
         </ul>
 
-        <Button
-          variant="muted"
-          asChild
-          className="w-full rounded-md hover:bg-muted transition"
-        >
-          <Link href={`/workspaces/${workspaceId}/tasks`}>Show All Tasks</Link>
-        </Button>
+        <p className="text-sm text-muted-foreground text-center hidden first-of-type:block mx-auto w-full">
+          No tasks found
+        </p>
+
+        {data.length > 1 && (
+          <Button
+            variant="muted"
+            asChild
+            className="w-full rounded-md hover:bg-muted transition"
+          >
+            <Link href={`/workspaces/${workspaceId}/tasks`}>
+              Show All Tasks
+            </Link>
+          </Button>
+        )}
       </CardContent>
     </Card>
   );

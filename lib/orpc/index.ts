@@ -17,6 +17,14 @@ const link = new RPCLink({
 
     return `${window.location.origin}/rpc`;
   },
+  headers: async () => {
+    if (typeof window !== "undefined") {
+      return {};
+    }
+
+    const { headers } = await import("next/headers");
+    return await headers();
+  },
 });
 
 /**

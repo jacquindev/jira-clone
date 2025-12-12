@@ -4,7 +4,7 @@ import { TaskStatus } from "@/config/types";
 
 export const createTaskSchema = z.object({
   name: z.string().trim().min(1, "Task name is required."),
-  status: z.enum(TaskStatus, "Task status is required."),
+  status: z.enum(TaskStatus),
   workspaceId: z.string().trim().min(1),
   projectId: z.string().trim().min(1),
   assigneeId: z.string().trim().min(1),

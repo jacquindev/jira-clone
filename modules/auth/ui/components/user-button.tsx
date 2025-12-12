@@ -61,8 +61,8 @@ export const UserButton = () => {
             className="size-12"
           />
           <div className="flex flex-col items-center justify-center space-y-0.5">
-            <p className="text-sm font-medium truncate">{data.name}</p>
-            <p className="text-xs text-muted-foreground truncate">
+            <p className="text-base font-medium truncate">{data.name}</p>
+            <p className="text-sm text-muted-foreground truncate">
               {data.email}
             </p>
           </div>
