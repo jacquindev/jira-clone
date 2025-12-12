@@ -3,6 +3,8 @@ import { z } from "zod";
 
 export const env = createEnv({
   client: {
+    NEXT_PUBLIC_APP_URL: z.url(),
+
     NEXT_PUBLIC_APPWRITE_ENDPOINT: z.url(),
     NEXT_PUBLIC_APPWRITE_PROJECT: z.string().min(1),
     NEXT_PUBLIC_APPWRITE_DATABASE: z.string().min(1),
@@ -14,6 +16,8 @@ export const env = createEnv({
     NEXT_PUBLIC_APPWRITE_TASKS_TABLE: z.string().min(1),
   },
   runtimeEnv: {
+    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+
     NEXT_PUBLIC_APPWRITE_ENDPOINT: process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT,
     NEXT_PUBLIC_APPWRITE_PROJECT: process.env.NEXT_PUBLIC_APPWRITE_PROJECT,
     NEXT_PUBLIC_APPWRITE_DATABASE: process.env.NEXT_PUBLIC_APPWRITE_DATABASE,
