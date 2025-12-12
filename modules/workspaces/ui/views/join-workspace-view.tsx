@@ -57,7 +57,9 @@ export const JoinWorkspaceView = ({
     })
   );
 
-  const handleJoin = () => mutate({ workspaceId, inviteCode });
+  const handleJoin = () => {
+    mutate({ workspaceId, inviteCode });
+  };
 
   return (
     <Card>

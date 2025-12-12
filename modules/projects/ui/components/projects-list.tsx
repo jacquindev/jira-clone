@@ -61,12 +61,15 @@ export const ProjectsList = ({ data, total }: ProjectsListProps) => {
                   variant="outline"
                   className="bg-background border hover:border-foreground/20 transition rounded-md"
                 >
-                  <ItemMedia variant="image">
+                  <ItemMedia
+                    variant="image"
+                    className="rounded-md overflow-hidden aspect-square relative size-12"
+                  >
                     <GeneratedAvatar
                       seed={project.name}
                       imageUrl={project.imageUrl}
                       variant="glass"
-                      className="rounded-md size-12"
+                      className="rounded-md"
                     />
                   </ItemMedia>
                   <ItemContent>

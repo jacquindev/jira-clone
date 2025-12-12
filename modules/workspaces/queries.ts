@@ -39,21 +39,17 @@ export async function getWorkspaces() {
   }
 }
 
-export async function getWorkspaceName(workspaceId: string) {
-  try {
-    const { tablesDB } = await createSessionClient();
+export async function getWorkspaceInfo(workspaceId: string) {
+  const { tablesDB } = await createSessionClient();
 
-    const workspace = await tablesDB.getRow<Workspace>({
-      databaseId: DATABASE_ID,
-      tableId: WORKSPACES,
-      rowId: workspaceId,
-    });
+  const workspace = await tablesDB.getRow<Workspace>({
+    databaseId: DATABASE_ID,
+    tableId: WORKSPACES,
+    rowId: workspaceId,
+  });
 
-    return {
-      name: workspace.name,
-      imageUrl: workspace.imageUrl,
-    };
-  } catch {
-    return { name: null, imageUrl: null };
-  }
+  return {
+    name: workspace.name,
+    imageUrl: workspace.imageUrl,
+  };
 }

@@ -359,7 +359,7 @@ export const joinWorkspace = base
       data: {
         workspaceId: input.workspaceId,
         userId: context.user.$id,
-        member: MemberRole.MEMBER,
+        role: MemberRole.MEMBER,
       },
     });
 

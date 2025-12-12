@@ -123,7 +123,7 @@ export const updateMember = base
       role: z.enum(MemberRole),
     })
   )
-  .output(z.void())
+  .output(z.custom<Member>())
   .handler(async ({ input, context, errors }) => {
     const memberToUpdate = await context.tablesDB.getRow<Member>({
       databaseId: DATABASE_ID,
@@ -157,10 +157,16 @@ export const updateMember = base
       });
     }
 
-    await context.tablesDB.updateRow<Member>({
+    const updatedMember = await context.tablesDB.updateRow<Member>({
       databaseId: DATABASE_ID,
       tableId: MEMBERS,
       rowId: input.memberId,
       data: { role: input.role },
     });
+
+    if (!updateMember) {
+      throw errors.INTERNAL_SERVER_ERROR();
+    }
+
+    return updatedMember;
   });
