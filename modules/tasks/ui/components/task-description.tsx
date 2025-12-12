@@ -101,6 +101,7 @@ export const TaskDescription = ({ task }: TaskDescriptionProps) => {
               onChange={(e) => setValue(e.target.value)}
               disabled={isPending}
               rows={4}
+              className="min-h-[100px]"
               placeholder="Add task description..."
             />
             <Button
