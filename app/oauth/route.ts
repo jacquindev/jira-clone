@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { AUTH_COOKIE } from "@/config/constants";
 import { createAdminClient } from "@/lib/appwrite";
+import { env } from "@/lib/env";
 
 export async function GET(request: NextRequest) {
   const userId = request.nextUrl.searchParams.get("userId");
@@ -25,5 +26,5 @@ export async function GET(request: NextRequest) {
     secure: true,
   });
 
-  return NextResponse.redirect(`${request.nextUrl.origin}/workspaces`);
+  return NextResponse.redirect(`${env.NEXT_PUBLIC_APP_URL}/workspaces`);
 }
