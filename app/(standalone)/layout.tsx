@@ -36,9 +36,7 @@ const Layout = ({ children }: Props) => {
       />
 
       {/* Content */}
-      <div className="flex flex-1 flex-col items-center justify-center mt-16">
-        <div className="container p-6 md:p-8 mx-auto">{children}</div>
-      </div>
+      <div className="container p-6 md:p-8 mx-auto mt-16">{children}</div>
     </main>
   );
 };

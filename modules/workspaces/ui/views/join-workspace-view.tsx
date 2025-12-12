@@ -41,12 +41,10 @@ export const JoinWorkspaceView = ({
         toast.success(
           `You’ve successfully joined the “${data.workspace.name}” workspace!`
         );
-
         queryClient.invalidateQueries(orpc.workspaces.list.queryOptions());
         queryClient.invalidateQueries(
           orpc.workspaces.get.queryOptions({ input: { workspaceId } })
         );
-
         router.push(`/workspaces/${data.workspace.$id}`);
       },
       onError: (error) => {

@@ -4,7 +4,11 @@ import {
   logoutUser,
   registerUser,
 } from "@/modules/auth/server/router";
-import { listMembers } from "@/modules/members/server/router";
+import {
+  listMembers,
+  removeMember,
+  updateMember,
+} from "@/modules/members/server/router";
 import {
   createProject,
   getProject,
@@ -53,6 +57,8 @@ export const router = {
 
   members: {
     list: listMembers,
+    remove: removeMember,
+    update: updateMember,
   },
 
   projects: {
